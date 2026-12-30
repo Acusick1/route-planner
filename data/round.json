@@ -1,0 +1,10 @@
+{
+  "depot": { "lat": 52.400, "lon": -1.500 },
+  "stops": [
+    { "id": "S1", "name": "Corner Stores", "lat": 52.431, "lon": -1.512 },
+    { "id": "S2", "name": "Mill Lane Cafe", "lat": 52.409, "lon": -1.471, "note": "rear door" },
+    { "id": "S3", "name": "Orchard Nursery", "lat": 52.388, "lon": -1.533, "closed": true },
+    { "id": "S4", "name": "The Grange", "lat": 52.425, "lon": -1.468 },
+    { "id": "S5", "name": "Station Kiosk", "lat": 52.397, "lon": -1.489 }
+  ]
+}
