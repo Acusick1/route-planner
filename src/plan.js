@@ -22,7 +22,13 @@ export function planRound({ depot, stops, start }) {
   stops.forEach((s) => checkPoint(s, `stop ${s.id}`));
   checkIds(stops);
 
-  const ordered = untangle(depot, nearestNeighbour(depot, stops));
+  const open = stops.filter((s) => !s.closed);
+  const ordered = untangle(depot, nearestNeighbour(depot, open));
   const times = estimateTimes(depot, ordered, start ? { start } : {});
-  return { stops: times.stops, back: times.back, km: routeLength([depot, ...ordered, depot]) };
+  return {
+    stops: times.stops,
+    back: times.back,
+    km: routeLength([depot, ...ordered, depot]),
+    skipped: stops.filter((s) => s.closed),
+  };
 }
