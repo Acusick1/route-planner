@@ -31,3 +31,29 @@ describe('route planning', () => {
     assert.throws(() => planRound({ depot, stops: [{ id: 'x' }] }), /stop x/);
   });
 });
+
+describe('closed stops', () => {
+  const closed = (id, lat, lon) => ({ ...at(id, lat, lon), closed: true });
+
+  it('leaves closed stops out of the order and the distance', () => {
+    const plan = planRound({ depot, stops: [at('a', 0, 1), closed('far', 0, 50), at('b', 0, 2)] });
+    assert.deepEqual(plan.stops.map((s) => s.id), ['a', 'b']);
+    const without = planRound({ depot, stops: [at('a', 0, 1), at('b', 0, 2)] });
+    assert.equal(plan.km, without.km);
+  });
+
+  it('lists closed stops under the route as skipped', () => {
+    const text = printPlan(planRound({ depot, stops: [at('a', 0, 1), closed('Nursery', 0, 2)] }));
+    assert.match(text, /a \[a\]/);
+    assert.match(text, /\nSkipped \(closed\): Nursery$/);
+  });
+
+  it('says nothing about skipped stops when none are closed', () => {
+    assert.doesNotMatch(printPlan(planRound({ depot, stops: [at('a', 0, 1)] })), /Skipped/);
+  });
+
+  it('still lists skipped stops when every stop is closed', () => {
+    const text = printPlan(planRound({ depot, stops: [closed('x', 0, 1)] }));
+    assert.equal(text, 'No stops today.\n\nSkipped (closed): x');
+  });
+});

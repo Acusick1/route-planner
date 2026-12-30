@@ -25,5 +25,10 @@ export function planRound({ depot, stops, start }) {
   const open = stops.filter((s) => !s.closed);
   const ordered = untangle(depot, nearestNeighbour(depot, open));
   const times = estimateTimes(depot, ordered, start ? { start } : {});
-  return { stops: times.stops, back: times.back, km: routeLength([depot, ...ordered, depot]) };
+  return {
+    stops: times.stops,
+    back: times.back,
+    km: routeLength([depot, ...ordered, depot]),
+    skipped: stops.filter((s) => s.closed),
+  };
 }
